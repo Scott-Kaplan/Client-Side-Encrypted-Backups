@@ -1,7 +1,7 @@
 # Client Side Encrypted Backups
-Easy to use and zero chance of corruption.
+Easy to use, with safeguards against incomplete backups.
 ## Overview
-There are a number of encrypted backup programs available, however most can't prevent the occasional creation of a corrupt backup.  Client-Side-Encrypted-Backups always produces reliable backups.  Since corruption is not possible with Client-Side-Encrypted-Backups, only one full backup is needed (the first time that you do a backup).
+Each backup packages changed files into a timestamp-named tar archive, encrypts it, and then uploads it. The program advances its change-tracking timestamp only after the transfer completes, so files from an interrupted transfer remain eligible for the next backup. By default, the first backup is full and later backups are only incremental.
 ## Requirements
 * A computer running Linux
 * Access to a SFTP server (in the cloud, at your office, at your place, anywhere).  This is where your backups will be stored.
@@ -17,8 +17,8 @@ user:~$ backup secrets-of-the-world
 ```
 **Examples of what the backup will be named on the server**
 ```bash
-hp-desktop**2025-03-13__09:22pm
-hp-desktop**secrets-of-the-world**2025-03-13__09:22pm
+hp-desktop**2026-12-08__04:13pm
+hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
 ```
 ## To Restore
 ```console
@@ -26,8 +26,8 @@ user:~$ restore name-of-backup
 ```
 **Examples**
 ```console
-user:~$ restore hp-desktop**2025-03-13__09:22pm
-user:~$ restore hp-desktop**secrets-of-the-world**2025-03-13__09:22pm
+user:~$ restore hp-desktop**2026-12-08__04:13pm
+user:~$ restore hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
 ```
 ## Installation
 1.  Clone the repo
@@ -61,6 +61,6 @@ user:~$ restore hp-desktop**secrets-of-the-world**2025-03-13__09:22pm
 	# set the timestamp of the timeStampMarker file to 10pm on 1/1/2000
 	touch -d "01 Jan 2000 20:00:00" $HOME/.cloudbuddy/input/timeStampMarker
 
-	# set the timestamp of the timeStampMarker file to 12:30am on 3/27/2018
-	touch -d "27 Mar 2018 00:30:00" $HOME/.cloudbuddy/input/timeStampMarker
+	# set the timestamp of the timeStampMarker file to 4:13pm on 12/8/2026
+	touch -d "8 Dec 2026 16:13:00" $HOME/.cloudbuddy/input/timeStampMarker
 ```
