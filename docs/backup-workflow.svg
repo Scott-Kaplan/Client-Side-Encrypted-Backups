@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1060" viewBox="0 0 900 1060" role="img" aria-labelledby="title description">
+  <title id="title">Backup workflow</title>
+  <desc id="description">A flowchart showing file selection, filtering, local archiving and encryption, SFTP upload, and the success or failure timestamp behavior.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526174" />
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #202b38; }
+      .label { font-size: 19px; font-weight: 600; }
+      .small { font-size: 16px; font-weight: 500; }
+      .connector { fill: none; stroke: #526174; stroke-width: 3; marker-end: url(#arrow); }
+      .node { stroke-width: 2; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="1058" rx="8" fill="#ffffff" stroke="#d6dee8" />
+
+  <rect class="node" x="290" y="36" width="320" height="64" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <text class="label" x="450" y="75" text-anchor="middle">Start backup</text>
+
+  <path class="connector" d="M450 100 V145" />
+  <rect class="node" x="230" y="150" width="440" height="78" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <text class="label" x="450" y="183" text-anchor="middle">
+    <tspan x="450">Find new or changed files</tspan>
+    <tspan x="450" dy="25">from configured paths</tspan>
+  </text>
+
+  <path class="connector" d="M450 228 V274" />
+  <rect class="node" x="230" y="280" width="440" height="68" rx="8" fill="#edf4ed" stroke="#78977b" />
+  <text class="label" x="450" y="322" text-anchor="middle">Exclude paths matching config files 5-7</text>
+
+  <path class="connector" d="M450 348 V376" />
+  <polygon class="node" points="450,378 555,432 450,486 345,432" fill="#fff4d8" stroke="#c59c48" />
+  <text class="label" x="450" y="439" text-anchor="middle">Files remain?</text>
+
+  <path class="connector" d="M345 432 H276" />
+  <text class="small" x="312" y="419" text-anchor="middle">No</text>
+  <rect class="node" x="26" y="399" width="250" height="66" rx="8" fill="#f0f2f5" stroke="#8a96a5" />
+  <text class="small" x="151" y="439" text-anchor="middle">Nothing to back up</text>
+
+  <path class="connector" d="M450 486 V525" />
+  <text class="small" x="468" y="510">Yes</text>
+  <rect class="node" x="230" y="530" width="440" height="68" rx="8" fill="#edf4ed" stroke="#78977b" />
+  <text class="label" x="450" y="572" text-anchor="middle">Review file list and approve</text>
+
+  <path class="connector" d="M450 598 V630" />
+  <rect class="node" x="230" y="636" width="440" height="60" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <text class="label" x="450" y="674" text-anchor="middle">Create tar archive</text>
+
+  <path class="connector" d="M450 696 V728" />
+  <rect class="node" x="230" y="734" width="440" height="60" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <text class="label" x="450" y="772" text-anchor="middle">Encrypt locally with ccrypt</text>
+
+  <path class="connector" d="M450 794 V826" />
+  <rect class="node" x="230" y="832" width="440" height="60" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <text class="label" x="450" y="870" text-anchor="middle">Upload encrypted archive over SFTP</text>
+
+  <path class="connector" d="M450 892 V915" />
+  <polygon class="node" points="450,918 555,972 450,1026 345,972" fill="#fff4d8" stroke="#c59c48" />
+  <text class="label" x="450" y="979" text-anchor="middle">Transfer completed?</text>
+
+  <path class="connector" d="M345 972 H286" />
+  <text class="small" x="314" y="960" text-anchor="middle">No</text>
+  <rect class="node" x="8" y="932" width="278" height="82" rx="8" fill="#fae9e7" stroke="#c2766d" />
+  <text class="small" x="147" y="962" text-anchor="middle">
+    <tspan x="147">Leave timestamp unchanged;</tspan>
+    <tspan x="147" dy="22">files remain eligible next time</tspan>
+  </text>
+
+  <path class="connector" d="M555 972 H614" />
+  <text class="small" x="585" y="960" text-anchor="middle">Yes</text>
+  <rect class="node" x="614" y="932" width="278" height="82" rx="8" fill="#e6f3eb" stroke="#6f9c7d" />
+  <text class="small" x="753" y="962" text-anchor="middle">
+    <tspan x="753">Advance timestamp</tspan>
+    <tspan x="753" dy="22">and log backup</tspan>
+  </text>
+</svg>

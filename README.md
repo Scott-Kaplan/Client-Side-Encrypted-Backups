@@ -18,6 +18,8 @@ flowchart TD
 	J -- Yes --> K[Advance change-tracking timestamp and log backup]
 	J -- No --> L[Leave timestamp unchanged; files remain eligible next time]
 ```
+![Static version of the backup workflow](docs/backup-workflow.svg)
+
 ## Requirements
 * A computer running Linux
 * Access to a SFTP server (in the cloud, at your office, at your place, anywhere).  This is where your backups will be stored.
