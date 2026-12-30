@@ -1,77 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1060" viewBox="0 0 900 1060" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1190" viewBox="0 0 900 1190" role="img" aria-labelledby="title description">
   <title id="title">Backup workflow</title>
   <desc id="description">A flowchart showing file selection, filtering, local archiving and encryption, SFTP upload, and the success or failure timestamp behavior.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526174" />
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#333333" />
     </marker>
     <style>
-      text { font-family: Arial, Helvetica, sans-serif; fill: #202b38; }
-      .label { font-size: 19px; font-weight: 600; }
-      .small { font-size: 16px; font-weight: 500; }
-      .connector { fill: none; stroke: #526174; stroke-width: 3; marker-end: url(#arrow); }
-      .node { stroke-width: 2; }
+      text { font-family: "Trebuchet MS", Verdana, Arial, sans-serif; fill: #333333; }
+      .label { font-size: 16px; font-weight: 400; }
+      .small { font-size: 14px; font-weight: 400; }
+      .connector { fill: none; stroke: #333333; stroke-width: 1; marker-end: url(#arrow); }
+      rect.node, polygon.node { fill: #ECECFF; stroke: #9370DB; stroke-width: 1; filter: url(#node-shadow); }
     </style>
+    <filter id="node-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" />
+      <feOffset dx="1.5" dy="1.5" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.25" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
   </defs>
-  <rect x="1" y="1" width="898" height="1058" rx="8" fill="#ffffff" stroke="#d6dee8" />
 
-  <rect class="node" x="290" y="36" width="320" height="64" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <rect class="node" x="290" y="36" width="320" height="64" rx="2" />
   <text class="label" x="450" y="75" text-anchor="middle">Start backup</text>
 
   <path class="connector" d="M450 100 V145" />
-  <rect class="node" x="230" y="150" width="440" height="78" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <rect class="node" x="230" y="150" width="440" height="78" rx="2" />
   <text class="label" x="450" y="183" text-anchor="middle">
     <tspan x="450">Find new or changed files</tspan>
     <tspan x="450" dy="25">from configured paths</tspan>
   </text>
 
   <path class="connector" d="M450 228 V274" />
-  <rect class="node" x="230" y="280" width="440" height="68" rx="8" fill="#edf4ed" stroke="#78977b" />
+  <rect class="node" x="230" y="280" width="440" height="68" rx="2" />
   <text class="label" x="450" y="322" text-anchor="middle">Exclude paths matching config files 5-7</text>
 
   <path class="connector" d="M450 348 V376" />
-  <polygon class="node" points="450,378 555,432 450,486 345,432" fill="#fff4d8" stroke="#c59c48" />
+  <polygon class="node" points="450,378 555,432 450,486 345,432" />
   <text class="label" x="450" y="439" text-anchor="middle">Files remain?</text>
 
   <path class="connector" d="M345 432 H276" />
   <text class="small" x="312" y="419" text-anchor="middle">No</text>
-  <rect class="node" x="26" y="399" width="250" height="66" rx="8" fill="#f0f2f5" stroke="#8a96a5" />
+  <rect class="node" x="26" y="399" width="250" height="66" rx="2" />
   <text class="small" x="151" y="439" text-anchor="middle">Nothing to back up</text>
 
   <path class="connector" d="M450 486 V525" />
   <text class="small" x="468" y="510">Yes</text>
-  <rect class="node" x="230" y="530" width="440" height="68" rx="8" fill="#edf4ed" stroke="#78977b" />
+  <rect class="node" x="230" y="530" width="440" height="68" rx="2" />
   <text class="label" x="450" y="572" text-anchor="middle">Review file list and approve</text>
 
   <path class="connector" d="M450 598 V630" />
-  <rect class="node" x="230" y="636" width="440" height="60" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <rect class="node" x="230" y="636" width="440" height="60" rx="2" />
   <text class="label" x="450" y="674" text-anchor="middle">Create tar archive</text>
 
   <path class="connector" d="M450 696 V728" />
-  <rect class="node" x="230" y="734" width="440" height="60" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <rect class="node" x="230" y="734" width="440" height="60" rx="2" />
   <text class="label" x="450" y="772" text-anchor="middle">Encrypt locally with ccrypt</text>
 
   <path class="connector" d="M450 794 V826" />
-  <rect class="node" x="230" y="832" width="440" height="60" rx="8" fill="#e8f1fb" stroke="#6e91b8" />
+  <rect class="node" x="230" y="832" width="440" height="60" rx="2" />
   <text class="label" x="450" y="870" text-anchor="middle">Upload encrypted archive over SFTP</text>
 
   <path class="connector" d="M450 892 V915" />
-  <polygon class="node" points="450,918 555,972 450,1026 345,972" fill="#fff4d8" stroke="#c59c48" />
-  <text class="label" x="450" y="979" text-anchor="middle">Transfer completed?</text>
-
-  <path class="connector" d="M345 972 H286" />
-  <text class="small" x="314" y="960" text-anchor="middle">No</text>
-  <rect class="node" x="8" y="932" width="278" height="82" rx="8" fill="#fae9e7" stroke="#c2766d" />
-  <text class="small" x="147" y="962" text-anchor="middle">
-    <tspan x="147">Leave timestamp unchanged;</tspan>
-    <tspan x="147" dy="22">files remain eligible next time</tspan>
+  <polygon class="node" points="450,918 555,972 450,1026 345,972" />
+  <text class="label" x="450" y="968" text-anchor="middle">
+    <tspan x="450">Transfer</tspan>
+    <tspan x="450" dy="20">completed?</tspan>
   </text>
 
-  <path class="connector" d="M555 972 H614" />
-  <text class="small" x="585" y="960" text-anchor="middle">Yes</text>
-  <rect class="node" x="614" y="932" width="278" height="82" rx="8" fill="#e6f3eb" stroke="#6f9c7d" />
-  <text class="small" x="753" y="962" text-anchor="middle">
-    <tspan x="753">Advance timestamp</tspan>
-    <tspan x="753" dy="22">and log backup</tspan>
+  <path class="connector" d="M450 1026 V1048 H225 V1080" />
+  <text class="small" x="337" y="1043" text-anchor="middle">Yes</text>
+  <path class="connector" d="M450 1026 V1048 H675 V1080" />
+  <text class="small" x="562" y="1043" text-anchor="middle">No</text>
+  <rect class="node" x="25" y="1080" width="400" height="88" rx="2" />
+  <text class="small" x="225" y="1114" text-anchor="middle">
+    <tspan x="225">Advance change-tracking timestamp</tspan>
+    <tspan x="225" dy="21">and log backup</tspan>
+  </text>
+  <rect class="node" x="475" y="1080" width="400" height="88" rx="2" />
+  <text class="small" x="675" y="1114" text-anchor="middle">
+    <tspan x="675">Leave timestamp unchanged;</tspan>
+    <tspan x="675" dy="21">files remain eligible next time</tspan>
   </text>
 </svg>
