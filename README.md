@@ -4,21 +4,9 @@ Easy to use, with safeguards against incomplete backups.
 Each backup packages changed files into a timestamp-named tar archive, encrypts it, and then uploads it. The program advances its change-tracking timestamp only after the transfer completes, so files from an interrupted transfer remain eligible for the next backup. By default, the first backup is full and later backups are only incremental.
 
 ## Backup Workflow
-```mermaid
-flowchart TD
-	A[Start backup] --> B[Find new or changed files from configured paths]
-	B --> C[Exclude paths matching config files 5-7]
-	C --> D{Files remain?}
-	D -- No --> E[Nothing to back up]
-	D -- Yes --> F[Review file list and approve]
-	F --> G[Create tar archive]
-	G --> H[Encrypt locally with ccrypt]
-	H --> I[Upload encrypted archive over SFTP]
-	I --> J{Transfer completed?}
-	J -- Yes --> K[Advance change-tracking timestamp and log backup]
-	J -- No --> L[Leave timestamp unchanged; files remain eligible next time]
-```
-![Static version of the backup workflow](docs/backup-workflow.svg)
+![Backup workflow](docs/backup-workflow.svg)
+
+[Mermaid source](docs/backup-workflow.mmd)
 
 ## Requirements
 * A computer running Linux
