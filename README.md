@@ -2,6 +2,22 @@
 Easy to use, with safeguards against incomplete backups.
 ## Overview
 Each backup packages changed files into a timestamp-named tar archive, encrypts it, and then uploads it. The program advances its change-tracking timestamp only after the transfer completes, so files from an interrupted transfer remain eligible for the next backup. By default, the first backup is full and later backups are only incremental.
+
+## Backup Workflow
+```mermaid
+flowchart TD
+	A[Start backup] --> B[Find new or changed files from configured paths]
+	B --> C[Exclude paths matching config files 5-7]
+	C --> D{Files remain?}
+	D -- No --> E[Nothing to back up]
+	D -- Yes --> F[Review file list and approve]
+	F --> G[Create tar archive]
+	G --> H[Encrypt locally with ccrypt]
+	H --> I[Upload encrypted archive over SFTP]
+	I --> J{Transfer completed?}
+	J -- Yes --> K[Advance change-tracking timestamp and log backup]
+	J -- No --> L[Leave timestamp unchanged; files remain eligible next time]
+```
 ## Requirements
 * A computer running Linux
 * Access to a SFTP server (in the cloud, at your office, at your place, anywhere).  This is where your backups will be stored.
@@ -36,6 +52,21 @@ user:~$ restore hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
 3.  **sudo ./install.sh** (Note: 'sudo' is required because all built binaries are copied to /usr/local/bin)
 
 ## Setup Instructions
+
+The numbered configuration files are in `$HOME/.cloudbuddy/input`:
+
+| File | Purpose |
+| --- | --- |
+| `[1] search_this_list_for_changes` | Paths to scan for new or changed files. |
+| `[2] username_and_domain` | SFTP account in `user@server` form. |
+| `[3] landing_directory` | Directory on the SFTP server where backups are uploaded. |
+| `[4] computer_name` | Name included in the backup filename. |
+| `[5] don't_backup_files_that_start_with_this` | Excludes paths that start with any listed text. |
+| `[6] don't_backup_files_that_end_with_this` | Excludes paths that end with any listed text, such as `.o`. |
+| `[7] don't_backup_files_that_contain_this` | Excludes paths containing any listed text. |
+
+Put each entry on its own line. Leave unused exclusion files [5] - [7] blank; blank lines and lines beginning with `#` are ignored. The separate `timeStampMarker` file tracks which changes have already been backed up.
+
 1.  Enter your information in config files [1] - [4], which are located in- $HOME/.cloudbuddy/input<br>
 	  **Note: leave config files [5] - [7] blank for this step**
 2.  Do a backup (see the **To Backup** section above for usage).  It will ask you if you approve of the files that will go into the backup.  If you see a file that you don't want to be in the backup, follow these steps:
