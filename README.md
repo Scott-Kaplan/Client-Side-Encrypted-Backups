@@ -6,8 +6,6 @@ Each backup packages changed files into a timestamp-named tar archive, encrypts 
 ## Backup Workflow
 ![Backup workflow](docs/backup-workflow.svg)
 
-[Mermaid source](docs/backup-workflow.mmd)
-
 ## Requirements
 * A computer running Linux
 * Access to a SFTP server (in the cloud, at your office, at your place, anywhere).  This is where your backups will be stored.
