@@ -43,7 +43,8 @@ user:~$ restore hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
 
 ## Setup Instructions
 
-The numbered configuration files are in `$HOME/.cloudbuddy/input`:
+1.  Enter your information in config files [1] - [4], which are located in- $HOME/.cloudbuddy/input<br>
+	  **Note: leave config files [5] - [7] blank for this step**
 
 | File | Purpose |
 | --- | --- |
@@ -55,10 +56,6 @@ The numbered configuration files are in `$HOME/.cloudbuddy/input`:
 | `[6] don't_backup_files_that_end_with_this` | Excludes paths that end with any listed text, such as `.o`. |
 | `[7] don't_backup_files_that_contain_this` | Excludes paths containing any listed text. |
 
-Put each entry on its own line. Leave unused exclusion files [5] - [7] blank; blank lines and lines beginning with `#` are ignored. The separate `timeStampMarker` file tracks which changes have already been backed up.
-
-1.  Enter your information in config files [1] - [4], which are located in- $HOME/.cloudbuddy/input<br>
-	  **Note: leave config files [5] - [7] blank for this step**
 2.  Do a backup (see the **To Backup** section above for usage).  It will ask you if you approve of the files that will go into the backup.  If you see a file that you don't want to be in the backup, follow these steps:
 	- 	select: `Do not continue with the backup`
 	-   add it to one of these config files: [5], [6] or [7]
