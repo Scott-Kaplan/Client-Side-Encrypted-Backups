@@ -46,20 +46,20 @@ user:~$ restore hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
 1.  Enter your information in config files [1] - [4], which are located in- $HOME/.cloudbuddy/input<br>
 	  **Note: leave config files [5] - [7] blank for this step.**
 
-<table align="right" width="96%">
-	<thead>
-		<tr><th>File</th><th>Purpose</th></tr>
-	</thead>
-	<tbody>
-		<tr><td><code>[1] search_this_list_for_changes</code></td><td>Paths to scan for new or changed files.</td></tr>
-		<tr><td><code>[2] username_and_domain</code></td><td>SFTP account in <code>user@server</code> form.</td></tr>
-		<tr><td><code>[3] landing_directory</code></td><td>Directory on the SFTP server where backups are uploaded.</td></tr>
-		<tr><td><code>[4] computer_name</code></td><td>Name included in the backup filename.</td></tr>
-		<tr><td><code>[5] don't_backup_files_that_start_with_this</code></td><td>Excludes paths that start with any listed text.</td></tr>
-		<tr><td><code>[6] don't_backup_files_that_end_with_this</code></td><td>Excludes paths that end with any listed text, such as <code>.o</code>.</td></tr>
-		<tr><td><code>[7] don't_backup_files_that_contain_this</code></td><td>Excludes paths containing any listed text.</td></tr>
-	</tbody>
-</table>
+	 <table width="100%">
+		 <thead>
+			 <tr><th>File</th><th>Purpose</th></tr>
+		 </thead>
+		 <tbody>
+			 <tr><td><code>[1] search_this_list_for_changes</code></td><td>Paths to scan for new or changed files.</td></tr>
+			 <tr><td><code>[2] username_and_domain</code></td><td>SFTP account in <code>user@server</code> form.</td></tr>
+			 <tr><td><code>[3] landing_directory</code></td><td>Directory on the SFTP server where backups are uploaded.</td></tr>
+			 <tr><td><code>[4] computer_name</code></td><td>Name included in the backup filename.</td></tr>
+			 <tr><td><code>[5] don't_backup_files_that_start_with_this</code></td><td>Excludes paths that start with any listed text.</td></tr>
+			 <tr><td><code>[6] don't_backup_files_that_end_with_this</code></td><td>Excludes paths that end with any listed text, such as <code>.o</code>.</td></tr>
+			 <tr><td><code>[7] don't_backup_files_that_contain_this</code></td><td>Excludes paths containing any listed text.</td></tr>
+		 </tbody>
+	 </table>
 
 2.  Do a backup (see the **To Backup** section above for usage).  It will ask you if you approve of the files that will go into the backup.  If you see a file that you don't want to be in the backup, follow these steps:
 	- 	select: `Do not continue with the backup`
