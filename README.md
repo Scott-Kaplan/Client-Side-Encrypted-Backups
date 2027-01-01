@@ -10,7 +10,7 @@ Each backup packages changed files into a timestamp-named tar archive, encrypts 
 
 ## Requirements
 * A computer running Linux
-* Access to a SFTP server (in the cloud, at your office, at your place, anywhere).  This is where your backups will be stored.
+* Access to a SFTP server (in the cloud, at your office, in your home, anywhere).  This is where your backups will be stored.
 
 ## To Backup
 ```console
@@ -63,7 +63,7 @@ user:~$ restore hp-desktop**secrets-of-the-world**2027-01-01__04:13pm
 
 2.  Do a backup (see the **To Backup** section above for usage).  It will ask you if you approve of the files that will go into the backup.  If you see a file that you don't want to be in the backup, follow these steps:
 	- 	select: `Do not continue with the backup`
-	-   add it to one of these config files: [5], [6] or [7]
+	-   add it to config file [5] or [6] or [7]
 	-   run again
 
 ## Notes
