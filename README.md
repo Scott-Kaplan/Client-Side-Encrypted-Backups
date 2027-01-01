@@ -4,7 +4,7 @@ Easy to use, with safeguards against incomplete backups.
 Each backup packages changed files into a timestamp-named tar archive, encrypts it, and then uploads it. The program advances its change-tracking timestamp only after the transfer completes, so files from an interrupted transfer remain eligible for the next backup. By default, the first backup is full and later backups are only incremental.
 
 ## Backup Workflow
-![Backup workflow](docs/backup-workflow.svg)
+<img src="docs/backup-workflow.svg" width="420" alt="Backup workflow">
 
 ## Requirements
 * A computer running Linux
