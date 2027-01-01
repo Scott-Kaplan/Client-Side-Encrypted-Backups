@@ -23,8 +23,8 @@ user:~$ backup secrets-of-the-world
 ```
 **Examples of what the backup will be named on the server**
 ```bash
-hp-desktop**2026-12-08__04:13pm
-hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
+hp-desktop**2027-01-01__04:13pm
+hp-desktop**secrets-of-the-world**2027-01-01__04:13pm
 ```
 ## To Restore
 ```console
@@ -32,8 +32,8 @@ user:~$ restore name-of-backup
 ```
 **Examples**
 ```console
-user:~$ restore hp-desktop**2026-12-08__04:13pm
-user:~$ restore hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
+user:~$ restore hp-desktop**2027-01-01__04:13pm
+user:~$ restore hp-desktop**secrets-of-the-world**2027-01-01__04:13pm
 ```
 ## Installation
 1.  Clone the repo
@@ -84,6 +84,6 @@ user:~$ restore hp-desktop**secrets-of-the-world**2026-12-08__04:13pm
 	# set the timestamp of the timeStampMarker file to 10pm on 1/1/2000
 	touch -d "01 Jan 2000 20:00:00" $HOME/.cloudbuddy/input/timeStampMarker
 
-	# set the timestamp of the timeStampMarker file to 4:13pm on 12/8/2026
-	touch -d "8 Dec 2026 16:13:00" $HOME/.cloudbuddy/input/timeStampMarker
+	# set the timestamp of the timeStampMarker file to 4:13pm on 1/1/2027
+	touch -d "1 Jan 2027 16:13:00" $HOME/.cloudbuddy/input/timeStampMarker
 ```
