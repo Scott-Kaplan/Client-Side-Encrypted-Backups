@@ -8,6 +8,9 @@ Each backup packages changed files into a timestamp-named tar archive, encrypts 
 	<img src="docs/backup-workflow.svg" width="420" alt="Backup workflow">
 </p>
 
+## Contributions
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+
 ## Requirements
 * A computer running Linux
 * Access to a SFTP server (in the cloud, at your office, in your home, anywhere).  This is where your backups will be stored.
